@@ -15,6 +15,7 @@
  */
 package com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,6 +49,8 @@ const val switchControlsExample1HeadingTestTag = "switchControlsExample1Heading"
 const val switchControlsExample1SwitchTestTag = "switchControlsExample1Switch"
 const val switchControlsExample2HeadingTestTag = "switchControlsExample2Heading"
 const val switchControlsExample2SwitchTestTag = "switchControlsExample2Switch"
+const val switchControlsExample3HeadingTestTag = "switchControlsExample3Heading"
+const val switchControlsExample3SwitchTestTag = "switchControlsExample3Switch"
 
 /**
  * Demonstrate accessibility techniques for [Switch] controls in conformance with WCAG
@@ -90,21 +94,35 @@ fun SwitchControlsScreen(
                 modifier = Modifier.testTag(switchControlsExample1SwitchTestTag)
             )
 
-            GoodExampleHeading(
+            BadExampleHeading(
                 text = stringResource(id = R.string.switch_controls_example_2_header),
                 modifier = Modifier.testTag(switchControlsExample2HeadingTestTag)
+            )
+            BodyText(textId = R.string.switch_controls_example_2_description)
+            Spacer(modifier = Modifier.height(8.dp))
+            val (example2Checked, setExample2Checked) = remember { mutableStateOf(false) }
+            ClickableSwitchRow(
+                text = stringResource(id = R.string.switch_controls_example_2_label),
+                checked = example2Checked,
+                toggleHandler = setExample2Checked,
+                modifier = Modifier.testTag(switchControlsExample2SwitchTestTag)
+            )
+
+            GoodExampleHeading(
+                text = stringResource(id = R.string.switch_controls_example_3_header),
+                modifier = Modifier.testTag(switchControlsExample3HeadingTestTag)
             )
             Spacer(modifier = Modifier.height(8.dp))
             // Important technique: Switch state has been hoisted up to this parent composable.
             // The state value and a state mutator function lambda are passed down to the
             // SwitchRow() composable.
-            val (example2Checked, setExample2Checked) = remember { mutableStateOf(false) }
+            val (example3Checked, setExample3Checked) = remember { mutableStateOf(false) }
             // Key accessibility techniques are described in components/SwitchRow.kt.
             SwitchRow(
-                text = stringResource(id = R.string.switch_controls_example_2_label),
-                checked = example2Checked,
-                toggleHandler = setExample2Checked,
-                modifier = Modifier.testTag(switchControlsExample2SwitchTestTag)
+                text = stringResource(id = R.string.switch_controls_example_3_label),
+                checked = example3Checked,
+                toggleHandler = setExample3Checked,
+                modifier = Modifier.testTag(switchControlsExample3SwitchTestTag)
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -161,6 +179,49 @@ private fun FauxSwitchRow(
         Switch(
             checked = checked,
             onCheckedChange = toggleHandler
+        )
+    }
+}
+
+/**
+ * Displays a [Switch] control with deliberately incorrect semantics. This control applies
+ * `Modifier.clickable()` interactive semantics without a role, instead of applying
+ * `Modifier.toggleable()` with `role = Role.Switch`. Both of those differences change how TalkBack
+ * renders this control and each violates WCAG Success Criterion 4.1.2 Name, Role, Value in a
+ * different way.
+ *
+ * @param text the [Switch] control's label string
+ * @param checked the current [Switch] state
+ * @param toggleHandler callback for toggling the [Switch]
+ * @param modifier optional [Modifier] for the [Switch] control's layout [Row]
+ */
+@Composable
+private fun ClickableSwitchRow(
+    text: String,
+    checked: Boolean,
+    toggleHandler: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    // Key mistake 3: The following Row needs Modifier.toggleable() with role = Role.Switch, not
+    // Modifier.clickable() with no role.
+    Row(
+        modifier = modifier
+            .clickable {
+                toggleHandler(!checked)
+            },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier.padding(end = 8.dp),
+        )
+        Switch(
+            checked = checked,
+            onCheckedChange = null,
+            // Key technique: When onCheckedChange = null, the Switch will not automatically size
+            // itself to the minimum required by an interactive component, so that must be done
+            // manually.
+            modifier = Modifier.minimumInteractiveComponentSize()
         )
     }
 }

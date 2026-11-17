@@ -15,6 +15,7 @@
  */
 package com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.checkbox_controls
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,6 +49,8 @@ const val checkboxControlsExample1HeadingTestTag = "checkboxControlsExample1Head
 const val checkboxControlsExample1CheckboxTestTag = "checkboxControlsExample1Checkbox"
 const val checkboxControlsExample2HeadingTestTag = "checkboxControlsExample2Heading"
 const val checkboxControlsExample2CheckboxTestTag = "checkboxControlsExample2Checkbox"
+const val checkboxControlsExample3HeadingTestTag = "checkboxControlsExample3Heading"
+const val checkboxControlsExample3CheckboxTestTag = "checkboxControlsExample3Checkbox"
 
 /**
  * Demonstrate the need to remediate Compose [Checkbox] controls for accessibility.
@@ -90,21 +94,35 @@ fun CheckboxControlsScreen(
                 modifier = Modifier.testTag(checkboxControlsExample1CheckboxTestTag)
             )
 
-            GoodExampleHeading(
+            BadExampleHeading(
                 text = stringResource(id = R.string.checkbox_controls_example_2_header),
                 modifier = Modifier.testTag(checkboxControlsExample2HeadingTestTag)
+            )
+            BodyText(textId = R.string.checkbox_controls_example_2_description)
+            Spacer(modifier = Modifier.height(8.dp))
+            val (example2Checked, setExample2Checked) = remember { mutableStateOf(false) }
+            ClickableCheckboxRow(
+                text = stringResource(id = R.string.checkbox_controls_example_2_label),
+                checked = example2Checked,
+                toggleHandler = setExample2Checked,
+                modifier = Modifier.testTag(checkboxControlsExample2CheckboxTestTag)
+            )
+
+            GoodExampleHeading(
+                text = stringResource(id = R.string.checkbox_controls_example_3_header),
+                modifier = Modifier.testTag(checkboxControlsExample3HeadingTestTag)
             )
             Spacer(modifier = Modifier.height(8.dp))
             // Important technique: Checkbox state has been hoisted up to this parent composable.
             // The state value and a state mutator function lambda are passed down to the
             // CheckboxRow() composable.
-            val (example2Checked, setExample2Checked) = remember { mutableStateOf(false) }
+            val (example3Checked, setExample3Checked) = remember { mutableStateOf(false) }
             // Key accessibility techniques are described in components/CheckboxRow.kt.
             CheckboxRow(
-                text = stringResource(id = R.string.checkbox_controls_example_2_label),
-                checked = example2Checked,
-                toggleHandler = setExample2Checked,
-                modifier = Modifier.testTag(checkboxControlsExample2CheckboxTestTag)
+                text = stringResource(id = R.string.checkbox_controls_example_3_label),
+                checked = example3Checked,
+                toggleHandler = setExample3Checked,
+                modifier = Modifier.testTag(checkboxControlsExample3CheckboxTestTag)
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -153,6 +171,46 @@ private fun FauxCheckboxRow(
         Checkbox(
             checked = checked,
             onCheckedChange = toggleHandler
+        )
+        Text(text = text, modifier = Modifier.padding(end = 12.dp))
+    }
+}
+
+/**
+ * Displays a [Checkbox] control with deliberately incorrect semantics. This control applies
+ * `Modifier.clickable()` interactive semantics without a role, instead of applying
+ * `Modifier.toggleable()` with `role = Role.Switch`. Both of those differences change how TalkBack
+ * renders this control and each violates WCAG [Success Criterion 4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value) in a
+ * different way.
+ *
+ * @param text the checkbox label string
+ * @param checked whether the checkbox is presently checked or not
+ * @param toggleHandler changes the checked/not checked state of the checkbox
+ * @param modifier optional [Modifier] for the checkbox's layout [Row]
+ */
+@Composable
+private fun ClickableCheckboxRow(
+    text: String,
+    checked: Boolean,
+    toggleHandler: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // Key mistake: The following Row needs Modifier.toggleable() with role = Role.Checkbox,
+    // not Modifier.clickable() with no role.
+    Row(
+        modifier = modifier
+            .clickable {
+                toggleHandler(!checked)
+            },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(
+            checked = checked,
+            onCheckedChange = null,
+            // Key technique: When onCheckedChange = null, the Checkbox will not automatically size
+            // itself to the minimum required by an interactive component, so that must be done
+            // manually.
+            modifier = Modifier.minimumInteractiveComponentSize(),
         )
         Text(text = text, modifier = Modifier.padding(end = 12.dp))
     }

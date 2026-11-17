@@ -21,6 +21,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsToggleable
 import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isToggleable
@@ -33,6 +34,8 @@ import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.checkb
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.checkbox_controls.checkboxControlsExample1HeadingTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.checkbox_controls.checkboxControlsExample2CheckboxTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.checkbox_controls.checkboxControlsExample2HeadingTestTag
+import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.checkbox_controls.checkboxControlsExample3CheckboxTestTag
+import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.checkbox_controls.checkboxControlsExample3HeadingTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.checkbox_controls.checkboxControlsHeadingTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.components.genericScaffoldTitleTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.theme.ComposeAccessibilityTechniquesTheme
@@ -61,7 +64,7 @@ class CheckboxControlsTests {
 
     @Test
     fun verifyHeadingsCount() {
-        composeTestRule.onAllNodes(isHeading()).assertCountEquals(4)
+        composeTestRule.onAllNodes(isHeading()).assertCountEquals(5)
     }
 
     @Test
@@ -77,6 +80,9 @@ class CheckboxControlsTests {
             .assertExists()
         composeTestRule
             .onNode(hasTestTag(checkboxControlsExample2HeadingTestTag) and isHeading())
+            .assertExists()
+        composeTestRule
+            .onNode(hasTestTag(checkboxControlsExample3HeadingTestTag) and isHeading())
             .assertExists()
     }
 
@@ -105,6 +111,15 @@ class CheckboxControlsTests {
                         !hasAnyDescendant(isHeading())
             )
             .assertExists()
+        composeTestRule
+            .onNode(
+                hasTestTag(checkboxControlsExample2CheckboxTestTag)
+                        and
+                        !isHeading()
+                        and
+                        !hasAnyDescendant(isHeading())
+            )
+            .assertExists()
     }
 
     @Test
@@ -115,9 +130,16 @@ class CheckboxControlsTests {
     }
 
     @Test
-    fun verifyGoodExample2HasText() {
+    fun verifyBadExample2HasText() {
         composeTestRule
             .onNode(hasTestTag(checkboxControlsExample2CheckboxTestTag) and hasText())
+            .assertExists()
+    }
+
+    @Test
+    fun verifyGoodExample3HasText() {
+        composeTestRule
+            .onNode(hasTestTag(checkboxControlsExample3CheckboxTestTag) and hasText())
             .assertExists()
     }
 
@@ -129,29 +151,43 @@ class CheckboxControlsTests {
     }
 
     @Test
-    fun verifyThatGoodExample2CheckboxRowIsToggleable() {
+    fun verifyThatBadExample2CheckboxRowIsNotToggleable() {
         composeTestRule
-            .onNodeWithTag(checkboxControlsExample2CheckboxTestTag)
+            .onNode(hasTestTag(checkboxControlsExample2CheckboxTestTag) and !isToggleable())
+            .assertExists()
+    }
+
+    @Test
+    fun verifyThatBadExample2CheckboxRowHasClickAction() {
+        composeTestRule
+            .onNode(hasTestTag(checkboxControlsExample2CheckboxTestTag) and hasClickAction())
+            .assertExists()
+    }
+
+    @Test
+    fun verifyThatGoodExample3CheckboxRowIsToggleable() {
+        composeTestRule
+            .onNodeWithTag(checkboxControlsExample3CheckboxTestTag)
             .assertIsToggleable()
     }
 
     @Test
-    fun verifyThatCheckboxRowToggles() {
+    fun verifyThatGoodExample3CheckboxRowToggles() {
         composeTestRule
-            .onNodeWithTag(checkboxControlsExample2CheckboxTestTag)
+            .onNodeWithTag(checkboxControlsExample3CheckboxTestTag)
             .assertIsOff()
         composeTestRule
-            .onNodeWithTag(checkboxControlsExample2CheckboxTestTag)
+            .onNodeWithTag(checkboxControlsExample3CheckboxTestTag)
             .performScrollTo()
             .performClick()
         composeTestRule
-            .onNodeWithTag(checkboxControlsExample2CheckboxTestTag)
+            .onNodeWithTag(checkboxControlsExample3CheckboxTestTag)
             .assertIsOn()
         composeTestRule
-            .onNodeWithTag(checkboxControlsExample2CheckboxTestTag)
+            .onNodeWithTag(checkboxControlsExample3CheckboxTestTag)
             .performClick()
         composeTestRule
-            .onNodeWithTag(checkboxControlsExample2CheckboxTestTag)
+            .onNodeWithTag(checkboxControlsExample3CheckboxTestTag)
             .assertIsOff()
     }
 
@@ -163,12 +199,20 @@ class CheckboxControlsTests {
     }
 
     @Test
-    fun verifyThatGoodExample2CheckboxRowHasCheckboxRole() {
+    fun verifyThatBadExample2CheckboxRowHasNoRole() {
         composeTestRule
             .onNode(
-                hasTestTag(checkboxControlsExample2CheckboxTestTag) and hasRole(Role.Checkbox)
+                hasTestTag(checkboxControlsExample2CheckboxTestTag) and !hasAnyRole()
             )
             .assertExists()
     }
 
+    @Test
+    fun verifyThatGoodExample3CheckboxRowHasCheckboxRole() {
+        composeTestRule
+            .onNode(
+                hasTestTag(checkboxControlsExample3CheckboxTestTag) and hasRole(Role.Checkbox)
+            )
+            .assertExists()
+    }
 }

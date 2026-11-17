@@ -21,6 +21,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsToggleable
 import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isToggleable
@@ -30,10 +31,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.components.genericScaffoldTitleTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.SwitchControlsScreen
-import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsExample1SwitchTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsExample1HeadingTestTag
-import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsExample2SwitchTestTag
+import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsExample1SwitchTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsExample2HeadingTestTag
+import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsExample2SwitchTestTag
+import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsExample3HeadingTestTag
+import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsExample3SwitchTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.switch_controls.switchControlsHeadingTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.theme.ComposeAccessibilityTechniquesTheme
 import org.junit.Before
@@ -61,7 +64,7 @@ class SwitchControlsTests {
 
     @Test
     fun verifyHeadingsCount() {
-        composeTestRule.onAllNodes(isHeading()).assertCountEquals(4)
+        composeTestRule.onAllNodes(isHeading()).assertCountEquals(5)
     }
 
     @Test
@@ -77,6 +80,9 @@ class SwitchControlsTests {
             .assertExists()
         composeTestRule
             .onNode(hasTestTag(switchControlsExample2HeadingTestTag) and isHeading())
+            .assertExists()
+        composeTestRule
+            .onNode(hasTestTag(switchControlsExample3HeadingTestTag) and isHeading())
             .assertExists()
     }
 
@@ -105,6 +111,15 @@ class SwitchControlsTests {
                         !hasAnyDescendant(isHeading())
             )
             .assertExists()
+        composeTestRule
+            .onNode(
+                hasTestTag(switchControlsExample3SwitchTestTag)
+                        and
+                        !isHeading()
+                        and
+                        !hasAnyDescendant(isHeading())
+            )
+            .assertExists()
     }
 
     @Test
@@ -115,43 +130,64 @@ class SwitchControlsTests {
     }
 
     @Test
-    fun verifyGoodExample2HasText() {
+    fun verifyBadExample2HasText() {
         composeTestRule
             .onNode(hasTestTag(switchControlsExample2SwitchTestTag) and hasText())
             .assertExists()
     }
 
     @Test
-    fun verifyThatBadExample1CheckboxRowIsNotToggleable() {
+    fun verifyGoodExample3HasText() {
+        composeTestRule
+            .onNode(hasTestTag(switchControlsExample3SwitchTestTag) and hasText())
+            .assertExists()
+    }
+
+    @Test
+    fun verifyThatBadExample1SwitchRowIsNotToggleable() {
         composeTestRule
             .onNode(hasTestTag(switchControlsExample1SwitchTestTag) and !isToggleable())
             .assertExists()
     }
 
     @Test
-    fun verifyThatGoodExample2CheckboxRowIsToggleable() {
+    fun verifyThatBadExample2SwitchRowIsNotToggleable() {
         composeTestRule
-            .onNodeWithTag(switchControlsExample2SwitchTestTag)
+            .onNode(hasTestTag(switchControlsExample2SwitchTestTag) and !isToggleable())
+            .assertExists()
+    }
+
+    @Test
+    fun verifyThatBadExample2SwitchRowHasAClickAction() {
+        composeTestRule
+            .onNode(hasTestTag(switchControlsExample2SwitchTestTag) and hasClickAction())
+            .assertExists()
+    }
+
+    @Test
+    fun verifyThatGoodExample3SwitchRowIsToggleable() {
+        composeTestRule
+            .onNodeWithTag(switchControlsExample3SwitchTestTag)
             .assertIsToggleable()
     }
 
     @Test
-    fun verifyThatCheckboxRowToggles() {
+    fun verifyThatGoodExample3SwitchRowToggles() {
         composeTestRule
-            .onNodeWithTag(switchControlsExample2SwitchTestTag)
+            .onNodeWithTag(switchControlsExample3SwitchTestTag)
             .assertIsOff()
         composeTestRule
-            .onNodeWithTag(switchControlsExample2SwitchTestTag)
+            .onNodeWithTag(switchControlsExample3SwitchTestTag)
             .performScrollTo()
             .performClick()
         composeTestRule
-            .onNodeWithTag(switchControlsExample2SwitchTestTag)
+            .onNodeWithTag(switchControlsExample3SwitchTestTag)
             .assertIsOn()
         composeTestRule
-            .onNodeWithTag(switchControlsExample2SwitchTestTag)
+            .onNodeWithTag(switchControlsExample3SwitchTestTag)
             .performClick()
         composeTestRule
-            .onNodeWithTag(switchControlsExample2SwitchTestTag)
+            .onNodeWithTag(switchControlsExample3SwitchTestTag)
             .assertIsOff()
     }
 
@@ -163,10 +199,17 @@ class SwitchControlsTests {
     }
 
     @Test
+    fun verifyThatBadExample2SwitchRowHasNoRole() {
+        composeTestRule
+            .onNode(hasTestTag(switchControlsExample2SwitchTestTag) and !hasAnyRole())
+            .assertExists()
+    }
+
+    @Test
     fun verifyThatGoodExample2SwitchRowHasSwitchRole() {
         composeTestRule
             .onNode(
-                hasTestTag(switchControlsExample2SwitchTestTag) and hasRole(Role.Switch)
+                hasTestTag(switchControlsExample3SwitchTestTag) and hasRole(Role.Switch)
             )
             .assertExists()
     }

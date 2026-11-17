@@ -555,8 +555,11 @@
     <string name="checkbox_controls_description_2">Turn on TalkBack, navigate the page, and activate the controls for demonstrations of inaccessible and accessible Checkbox groups.</string>
     <string name="checkbox_controls_example_1_header">Bad example 1: Inaccessible Checkbox</string>
     <string name="checkbox_controls_example_1_label">Faux checkbox</string>
-    <string name="checkbox_controls_example_2_header">Good example 2: Accessible Checkbox</string>
-    <string name="checkbox_controls_example_2_label">Accessible checkbox</string>
+    <string name="checkbox_controls_example_2_header">Bad example 2: Checkbox Row using Modifier.clickable()"</string>
+    <string name="checkbox_controls_example_2_description">Checkbox composables must be wrapped with Modifier.toggleable(), not Modifier.clickable() or Modifier.selectable().</string>
+    <string name="checkbox_controls_example_2_label">Checkbox in a clickable Row</string>
+    <string name="checkbox_controls_example_3_header">Good example 3: Accessible Checkbox</string>
+    <string name="checkbox_controls_example_3_label">Accessible checkbox</string>
 
     <!-- Dropdown selection menus -->
     <string name="dropdown_menus_title">Dropdown menus</string>
@@ -808,8 +811,11 @@
     <string name="switch_controls_description_2">Turn on TalkBack, navigate the page, and activate the controls for demonstrations of inaccessible and accessible Switch groups.</string>
     <string name="switch_controls_example_1_header">Bad example 1: Inaccessible Switch</string>
     <string name="switch_controls_example_1_label">Faux switch</string>
-    <string name="switch_controls_example_2_header">Good example 2: Accessible Switch</string>
-    <string name="switch_controls_example_2_label">Accessible switch</string>
+    <string name="switch_controls_example_2_header">Bad example 2: Switch Row using Modifier.clickable</string>
+    <string name="switch_controls_example_2_description">Switch composables must be wrapped with Modifier.toggleable(), not Modifier.clickable() or Modifier.selectable().</string>
+    <string name="switch_controls_example_2_label">Switch in a clickable Row</string>
+    <string name="switch_controls_example_3_header">Good example 3: Accessible Switch</string>
+    <string name="switch_controls_example_3_label">Accessible switch</string>
 
     <!-- Tab rows -->
     <string name="tab_rows_title">Tab rows</string>

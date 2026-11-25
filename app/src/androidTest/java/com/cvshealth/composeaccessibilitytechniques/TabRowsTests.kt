@@ -153,7 +153,7 @@ class TabRowsTests {
         // find tab row and verify it is not horizontally scrollable
         composeTestRule.onNode(
             hasTestTag(tabRowsExample1TabRowTestTag) and hasNoScrollAction()
-        )
+        ).assertExists()
 
         // find tabs in fixed tab row
         val tabs = composeTestRule.onAllNodes(
@@ -245,7 +245,7 @@ class TabRowsTests {
         // find tab row and verify it is not horizontally scrollable
         composeTestRule.onNode(
             hasTestTag(tabRowsExample2TabRowTestTag) and hasNoScrollAction()
-        )
+        ).assertExists()
 
         // find tabs in fixed tab row
         val tabs = composeTestRule.onAllNodes(
@@ -341,9 +341,11 @@ class TabRowsTests {
     @Test
     fun verifyScrollingTabsInitialState() {
         // find tab row and verify it is horizontally scrollable
+        // Note: Scrollability is on a descendant node of the tab row proper; this is an
+        // implementation detail of ScrollableTabRow.
         composeTestRule.onNode(
-            hasTestTag(tabRowsExample3TabRowTestTag) and hasScrollAction()
-        )
+            (hasTestTag(tabRowsExample3TabRowTestTag) or hasAnyAncestor(hasTestTag(tabRowsExample3TabRowTestTag))) and hasScrollAction()
+        ).assertExists()
 
         // find tabs in scrollable tab row
         val tabs = composeTestRule.onAllNodes(
@@ -442,7 +444,7 @@ class TabRowsTests {
         // find tab row and verify it is not horizontally scrollable
         composeTestRule.onNode(
             hasTestTag(tabRowsExample4TabRowTestTag) and hasNoScrollAction()
-        )
+        ).assertExists()
 
         // scroll to content
         composeTestRule.onNodeWithTag(tabRowsExample4TabRowTestTag).performScrollTo()
@@ -469,7 +471,7 @@ class TabRowsTests {
         // find content pager and verify it is horizontally scrollable
         composeTestRule.onNode(
             hasTestTag(tabRowsExample4PagerTestTag) and hasScrollAction() and hasScrollToIndexAction()
-        )
+        ).assertExists()
 
         // verify 1st tab content shown
         composeTestRule

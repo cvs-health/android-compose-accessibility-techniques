@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -29,7 +29,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -236,7 +235,6 @@ private fun BadExample2Preview() {
 }
 
 @Composable
-@OptIn(ExperimentalComposeUiApi::class)
 private fun GoodExample3() {
     // Good example 3: Rating with grouped content replaced with hideFromAccessibility()
 

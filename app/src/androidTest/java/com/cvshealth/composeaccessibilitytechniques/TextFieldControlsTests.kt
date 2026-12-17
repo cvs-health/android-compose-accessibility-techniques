@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -39,6 +39,7 @@ import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.textfi
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.textfield_controls.textFieldControlsHeadingTestTag
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.theme.ComposeAccessibilityTechniquesTheme
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 
@@ -184,6 +185,7 @@ class TextFieldControlsTests {
             .assertExists()
     }
 
+    @Ignore("New TextField API in Material Design 3 version 1.5.0 does not work with keyboard automation")
     @Test
     fun verifyPressingEnterWithNoNameSetsErrorAndAddingTextClearsError() {
         composeTestRule

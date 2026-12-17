@@ -1,5 +1,5 @@
 /*
-   Copyright 2024 CVS Health and/or one of its affiliates
+   Copyright 2024-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -21,6 +21,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -68,7 +69,11 @@ fun GenericSlider(
     val adjustmentSteps = if (steps > 0) steps + 1 else 20
     val stepSize = (valueRange.endInclusive - valueRange.start) / adjustmentSteps
     Slider(
-        value = value,
+        state = rememberSliderState(
+            value = value,
+            steps = steps,
+            trackRange = valueRange
+        ),
         onValueChange = onValueChange,
         modifier = modifier
             // Key technique: Allow the left and right arrow keys to adjust the slider value
@@ -125,8 +130,6 @@ fun GenericSlider(
                 // liveRegion = LiveRegionMode.Polite
             },
         enabled = enabled,
-        valueRange = valueRange,
-        steps = steps,
         onValueChangeFinished = onValueChangeFinished,
         colors = colors,
         interactionSource = interactionSource

@@ -9,9 +9,6 @@ The following example code shows an accessible, toggleable `ListItem` for a "Dar
 ```kotlin
 val (useDarkTheme, setUseDarkThem) = remember { mutableStateOf(false) }
 ListItem(
-    headlineContent = {
-        Text("Dark theme")
-    },
     modifier = Modifier.toggleable(
         value = useDarkTheme,
         role = Role.Switch,
@@ -23,14 +20,16 @@ ListItem(
     trailingContent = {
         Switch(checked = useDarkTheme, onCheckedChange = null)
     }
-)
+) {
+    Text("Dark theme")
+}
 ```
 
 (Note: The hard-coded text shown in these examples are only used for simplicity. _Always_ use externalized string resource references in actual code.)
 
 ----
 
-Copyright 2023-2024 CVS Health and/or one of its affiliates
+Copyright 2023-2026 CVS Health and/or one of its affiliates
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

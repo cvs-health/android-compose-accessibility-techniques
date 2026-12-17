@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -35,7 +35,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -623,7 +622,6 @@ private fun BadExample12Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun OkExample13() {
     // OK example 13: Grouped decorative images with hideFromAccessibility()
@@ -835,7 +833,6 @@ private fun TextAndImageGroupPreview() {
  * @param groupContentDescriptionId content description string resource identifier for layout [Row]
  * @param modifier optional [Modifier] for layout [Row]
  */
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun TextAndImageGroupSemanticsReplaced(
     @StringRes textId: Int,

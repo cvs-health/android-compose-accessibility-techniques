@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -28,7 +28,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -123,7 +122,6 @@ private fun PreviewWithScaffold() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun GoodExample1() {
     // Good example 1: Non-editable Exposed Dropdown Menu
@@ -171,7 +169,6 @@ private fun GoodExample1Preview() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun OkExample2() {
     // OK example 2: Editable Exposed Dropdown Menu
@@ -225,7 +222,6 @@ private fun OkExample2Preview() {
 
 /* Test examples from documentation */
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun GoodExample1a() {
     // Good example 1a: Read-only Code Sample from Documentation
@@ -331,7 +327,6 @@ private fun GoodExample1aPreview() {
 }
 
 // Test example from documentation: Editable Exposed Dropdown Menu Pattern
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun OkExample2a() {
     // OK example 2a: Editable Code Sample from Documentation

@@ -33,7 +33,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -102,7 +101,6 @@ private fun PreviewWithScaffold() {
 }
 
 @Composable
-@OptIn(ExperimentalTextApi::class)
 private fun GoodExample1() {
     // Good example 1: Using AnnotatedString and LinkAnnotation.Url
     val linkMap = mapOf(

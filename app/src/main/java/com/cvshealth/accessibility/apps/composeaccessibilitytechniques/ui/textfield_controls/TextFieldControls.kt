@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -16,11 +16,13 @@
 package com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.textfield_controls
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -29,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.AutofillManager
 import androidx.compose.ui.autofill.ContentType
@@ -100,6 +101,8 @@ fun TextFieldControlsScreen(
             BodyText(textId = R.string.textfield_controls_description_2)
 
             GoodExample1(snackbarLauncher)
+
+            Spacer(modifier = Modifier.height(32.dp))
         }
     }
 }
@@ -113,7 +116,6 @@ fun PreviewWithScaffold() {
 }
 
 @Composable
-@OptIn(ExperimentalComposeUiApi::class)
 private fun GoodExample1(
     snackbarLauncher: SnackbarLauncher?
 ) {
@@ -124,8 +126,8 @@ private fun GoodExample1(
         modifier = Modifier.testTag(textFieldControlsExample1HeadingTestTag)
     )
 
-    val (name, setName) = remember { mutableStateOf("") }
-    val submitMessage = stringResource(id = R.string.textfield_controls_example_1_message, name)
+    val nameTextState = rememberTextFieldState()
+    val submitMessage = stringResource(id = R.string.textfield_controls_example_1_message, nameTextState.text)
     // Note: using external error state avoids marking the (initially empty) Name field as in error
     // until a submit occurs. Setting TextField.isError via a boolean expression would be simpler.
     val (isError, setIsError) = remember { mutableStateOf(false) }
@@ -136,15 +138,7 @@ private fun GoodExample1(
     // Key techniques 2 and 5a: Apply fixes for keyboard Tab handling and Autofill; see
     // AccessibleTextFields.kt for details.
     AutofilledClearableOutlinedTextField(
-        value = name,
-        onValueChange = { newName ->
-            // Note: Clear any error message as soon as the field has a value. Set the error
-            // state only on submit.
-            if (newName.isNotBlank()) {
-                setIsError(false)
-            }
-            setName(newName)
-        },
+        state = nameTextState,
         // Key technique 5b: Designate the autofill ContentType when necessary.
         autofillContentType = ContentType.PersonFullName,
         modifier = Modifier
@@ -158,14 +152,14 @@ private fun GoodExample1(
                 // Note also that TextField presently announces another annoying message,
                 // "Error: Invalid input", whenever isError is true. See TextFieldImpl.kt,
                 // CommonDecorationBox() for details.
-                if (isError) error(shortErrorMessage)
+                if (isError && nameTextState.text.isEmpty()) error(shortErrorMessage)
             },
         // Key technique 1: Label the TextField.
         label = {
             Text(text = stringResource(id = R.string.textfield_controls_example_1_label))
         },
         supportingText = {
-            if (isError) {
+            if (isError && nameTextState.text.isEmpty()) {
                 // Note: Display a visual error message using supportingText. In this case, the
                 // text should begin with "Error: " to indicate the type of message shown.
                 //
@@ -183,29 +177,22 @@ private fun GoodExample1(
             }
         },
         // Note: Signal display of the error state by the TextField.
-        isError = isError,
+        isError = isError && nameTextState.text.isEmpty(),
         keyboardOptions = KeyboardOptions.Default.copy(
             keyboardType = KeyboardType.Text,
             // Key technique 3: Use ImeAction.Done when a field should submit the form.
             imeAction = ImeAction.Done
         ),
-        keyboardActions = KeyboardActions(
-            onDone = {
-                // Key technique 4: Supply an onDone handler that does the same things as
-                // the button onClick handler.
-                onFormSubmit(autofillManager, snackbarLauncher, name, submitMessage, setIsError)
-            }
-        )
-    ) {
-        // Key technique 2c: To handle the Enter key as Done, supply an onEnterHandler that
-        // does the same things as the onDone and button onClick handler. See
-        // AccessibleTextFields.kt for how this parameter is added to the TextField.
-        onFormSubmit(autofillManager, snackbarLauncher, name, submitMessage, setIsError)
-    }
+        onKeyboardAction = {
+            // Key technique 4: Supply an onDone handler that does the same things as
+            // the button onClick handler.
+            onFormSubmit(autofillManager, snackbarLauncher, nameTextState.text.toString(), submitMessage, setIsError)
+        }
+    )
 
     VisibleFocusBorderButton(
         onClick = {
-            onFormSubmit(autofillManager, snackbarLauncher, name, submitMessage, setIsError)
+            onFormSubmit(autofillManager, snackbarLauncher, nameTextState.text.toString(), submitMessage, setIsError)
         },
         modifier = Modifier.testTag(textFieldControlsExample1ButtonTestTag)
     ) {

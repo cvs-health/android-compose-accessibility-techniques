@@ -177,7 +177,11 @@ val (ratingValue, setRatingValue) = remember { mutableStateOf(0.0f) }
 val range = 0f..10f
 val steps = 9 // steps between the start and end point (exclusive of both)
 Slider(
-    value = ratingValue,
+    state = rememberSliderState(
+        value = ratingValue,
+        steps = steps,
+        trackRange = range
+    ),
     onValueChange = setRatingValue,
     modifier = Modifier
         // ... handle keyboard accessibility
@@ -188,8 +192,6 @@ Slider(
             contentDescription = labelText
             // ... handle stateDescription and liveRegion announcement
         },
-    valueRange = range,
-    steps = steps
 )
 ```
 
@@ -197,7 +199,7 @@ Slider(
 
 ----
 
-Copyright 2023-2025 CVS Health and/or one of its affiliates
+Copyright 2023-2026 CVS Health and/or one of its affiliates
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

@@ -98,12 +98,11 @@ fun Modifier.nextOnTabAndHandleEnter(
 The following code presents a `TextField` for entering a required website address (URI):
 
 ```kotlin
-val (uri, setUri) = remember { mutableStateOf("") }
-val isError = uri.isBlank()
+val uriTextState = rememberTextFieldState()
+val isError = uriTextState.text.isBlank()
 
 OutlinedTextField(
-    value = uri,
-    onValueChange = setUri,
+    state = uriTextState,
     // Key technique: Handle keyboard trap with Modifier.nextOnTabAndHandleEnter().
     modifier = Modifier
         .nextOnTabAndHandleEnter()
@@ -144,11 +143,13 @@ OutlinedTextField(
 )
 ```
 
-(Note: The hard-coded text shown in these examples are only used for simplicity. _Always_ use externalized string resource references in actual code.)
+Notes: 
+* The `SecureTextField` and `OutlinedSecureTextField` composables do not have the same keyboard trap as `TextField`. That makes the `Modifier.nextOnTabAndHandleEnter()` extension function unnecessary for these composables.
+* The hard-coded text shown in these examples are only used for simplicity. _Always_ use externalized string resource references in actual code.
 
 ----
 
-Copyright 2023-2025 CVS Health and/or one of its affiliates
+Copyright 2023-2026 CVS Health and/or one of its affiliates
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

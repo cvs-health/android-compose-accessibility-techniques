@@ -1,5 +1,5 @@
 /*
-   Copyright 2024-2025 CVS Health and/or one of its affiliates
+   Copyright 2024-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -24,6 +24,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberRangeSliderState
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -122,12 +124,14 @@ private fun BadExample1() {
 
     val (ratingValue, setRatingValue) = remember { mutableFloatStateOf(0.0f) }
     Slider(
-        value = ratingValue,
+        state = rememberSliderState(
+            value = ratingValue,
+            steps = 9,
+            trackRange = 0f..10f
+        ),
         onValueChange = setRatingValue,
         modifier = Modifier
             .testTag(sliderControlsExample1ControlTestTag),
-        valueRange = 0f..10f,
-        steps = 9
     )
 }
 
@@ -208,23 +212,26 @@ private fun ProblematicExample3() {
         ratingFilterRange.endInclusive.roundToInt()
     )
     RangeSlider(
-        value = ratingFilterRange,
+        state = rememberRangeSliderState(
+            ratingFilterRange.start,
+            ratingFilterRange.endInclusive,
+            steps = steps,
+            trackRange = range
+        ),
         onValueChange = setRatingFilterRange,
         modifier = Modifier
-            .testTag(sliderControlsExample3ControlTestTag)
-            .semantics {
-                // RangeSlider contentDescription must duplicate label text, because
-                // RangeSlider does not support a text label, just as Slider does not.
-                contentDescription = contentDescriptionText
+                .testTag(sliderControlsExample3ControlTestTag)
+                .semantics {
+                    // RangeSlider contentDescription must duplicate label text, because
+                    // RangeSlider does not support a text label, just as Slider does not.
+                    contentDescription = contentDescriptionText
 
-                // stateDescription adds the selected range value to a RangeSlider.
-                stateDescription = stateDescriptionText
+                    // stateDescription adds the selected range value to a RangeSlider.
+                    stateDescription = stateDescriptionText
 
-                // liveRegion announces the RangeSlider's state when its value changes.
-                liveRegion = LiveRegionMode.Polite
-            },
-        steps = steps,
-        valueRange = range
+                    // liveRegion announces the RangeSlider's state when its value changes.
+                    liveRegion = LiveRegionMode.Polite
+                },
     )
 }
 

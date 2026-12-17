@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.RadioButton
@@ -34,6 +35,8 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberRangeSliderState
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -185,6 +188,10 @@ private fun BadExample1() {
         fontWeight = FontWeight.Medium
     )
     val (example1Text, setExample1Text) = remember { mutableStateOf("") }
+    // Note: Uses the older `TextField` overload with the `value` and `onValueChange` parameters,
+    // because the newer `TextField` overload with the `state` parameter does not work well with
+    // keyboard input from Compose UI tests. This call should be replaced with the newer API when
+    // that issue is resolved.
     AccessibleTextField(
         value = example1Text,
         onValueChange = setExample1Text,
@@ -224,6 +231,10 @@ private fun OkExample2() {
         fontWeight = FontWeight.Medium
     )
 
+    // Note: Uses the older `TextField` overload with the `value` and `onValueChange` parameters,
+    // because the newer `TextField` overload with the `state` parameter does not work well with
+    // keyboard input from Compose UI tests. This call should be replaced with the newer API when
+    // that issue is resolved.
     val (example2Text, setExample2Text) = remember { mutableStateOf("") }
     AccessibleOutlinedTextField(
         value = example2Text,
@@ -259,10 +270,10 @@ private fun GoodExample3() {
         text = stringResource(id = R.string.interactive_control_labels_example_3),
         modifier = Modifier.testTag(interactiveControlLabelsExample3HeadingTestTag)
     )
-    val (example3Text, setExample3Text) = remember { mutableStateOf("") }
+
+    val example3TextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = example3Text,
-        onValueChange = setExample3Text,
+        state = example3TextState,
         modifier = Modifier
             .testTag(interactiveControlLabelsExample3ControlTestTag)
             .padding(top = 8.dp)
@@ -549,12 +560,14 @@ private fun BadExample11() {
     BodyText(slider1LabelText)
     val (slider1Value, setSlider1Value) = remember { mutableFloatStateOf(0.0f) }
     Slider(
-        value = slider1Value,
+        state = rememberSliderState(
+            value = slider1Value,
+            steps = 9,
+            trackRange = 0f..10f
+        ),
         onValueChange = setSlider1Value,
         modifier = Modifier
             .testTag(interactiveControlLabelsExample11ControlTestTag),
-        valueRange = 0f..10f,
-        steps = 9
     )
 }
 
@@ -591,7 +604,11 @@ private fun OkExample12() {
     val steps = 9 // steps between the start and end point (exclusive of both)
     val increment = (range.endInclusive - range.start) / (steps + 1)
     Slider(
-        value = slider2Value,
+        state = rememberSliderState(
+            value = slider2Value,
+            steps = steps,
+            trackRange = range
+        ),
         onValueChange = setSlider2Value,
         modifier = Modifier
             .testTag(interactiveControlLabelsExample12ControlTestTag)
@@ -645,8 +662,6 @@ private fun OkExample12() {
                 // liveRegion announces the Slider's state when its value changes.
                 liveRegion = LiveRegionMode.Polite
             },
-        valueRange = range,
-        steps = steps
     )
 }
 
@@ -688,7 +703,12 @@ private fun ProblematicExample13() {
         rangeSlider2Value.endInclusive.roundToInt()
     )
     RangeSlider(
-        value = rangeSlider2Value,
+        state = rememberRangeSliderState(
+            startValue = rangeSlider2Value.start,
+            endValue = rangeSlider2Value.endInclusive,
+            steps = steps,
+            trackRange = range
+        ),
         onValueChange = setRangeSlider2Value,
         modifier = Modifier
             .testTag(interactiveControlLabelsExample13ControlTestTag)
@@ -703,8 +723,6 @@ private fun ProblematicExample13() {
                 // liveRegion announces the RangeSlider's state when its value changes.
                 liveRegion = LiveRegionMode.Polite
             },
-        steps = steps,
-        valueRange = range
     )
 }
 

@@ -24,7 +24,11 @@ val range = 0f..10f
 val steps = 9 // steps between the start and end point (exclusive of both)
 val increment = (range.endInclusive - range.start) / (steps + 1)
 Slider(
-   value = ratingValue,
+   state = rememberSliderState(
+      value = ratingValue,
+      steps = steps,
+      trackRange = range
+   ),
    onValueChange = setRatingValue,
    modifier = Modifier
       .semantics {
@@ -77,8 +81,6 @@ Slider(
             }
          }
       },
-   valueRange = range,
-   steps = steps
 )
 ```
 
@@ -106,6 +108,12 @@ val range = 0f..10f
 val steps = 9 // steps between the start and end point (exclusive of both)
 val (ratingFilterRange, setRatingFilterRange) = remember { mutableStateOf(range) }
 RangeSlider(
+   state = rememberRangeSliderState(
+      startValue = ratingFilterRange.start,
+      endValue = ratingFilterRange.endInclusive,
+      steps = steps,
+      trackRange = range
+   ),
    value = ratingFilterRange,
    onValueChange = setRatingFilterRange,
    modifier = Modifier
@@ -122,8 +130,6 @@ RangeSlider(
          // Technique: Set liveRegion to announce the RangeSlider's state when its value changes.
          liveRegion = LiveRegionMode.Polite
       },
-   steps = steps,
-   valueRange = range
 )
 ```
 
@@ -169,7 +175,7 @@ val range = 0f..10f
 
 ----
 
-Copyright 2024 CVS Health and/or one of its affiliates
+Copyright 2024-2026 CVS Health and/or one of its affiliates
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

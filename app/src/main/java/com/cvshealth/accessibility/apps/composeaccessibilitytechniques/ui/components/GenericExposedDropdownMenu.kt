@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2024 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -20,7 +20,6 @@ import android.view.KeyEvent.KEYCODE_ESCAPE
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -83,7 +82,6 @@ import kotlinx.coroutines.delay
  * @param keyboardActions IME action callbacks; defaults to expanding dropdown menu
  * @param label floating label for the TextView
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GenericExposedDropdownMenu(
     value: String,
@@ -249,7 +247,6 @@ fun GenericExposedDropdownMenu(
  * @param keyboardActions IME action callbacks; defaults to expanding dropdown menu
  * @param label floating label for the TextView
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GenericExposedDropdownMenu(
     value: String,

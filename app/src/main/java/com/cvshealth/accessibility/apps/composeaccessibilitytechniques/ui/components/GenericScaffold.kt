@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -15,8 +15,9 @@
  */
 package com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.components
 
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -48,7 +49,6 @@ const val genericScaffoldBackButtonTestTag = "genericScaffoldBackButton"
  * @param floatingActionButtonPosition optional [FabPosition] for the FloatingActionButton
  * @param content the [Scaffold] content composable
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GenericScaffold(
     title: String,
@@ -98,6 +98,11 @@ fun GenericScaffold(
         floatingActionButtonPosition = floatingActionButtonPosition
     ) { contentPadding ->
         // Screen content
-        content(Modifier.padding(contentPadding))
+        content(
+             Modifier
+                 .padding(contentPadding)
+                 .consumeWindowInsets(contentPadding)
+                 .imePadding()
+        )
     }
 }

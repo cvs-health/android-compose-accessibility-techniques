@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2024 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -30,7 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -228,7 +227,6 @@ private fun BadExample1Preview() {
 }
 
 @Composable
-@OptIn(ExperimentalComposeUiApi::class)
 private fun OkExample2() {
     // OK example 2: Controls forced into a logical focus order with focusProperties
     OkExampleHeading(
@@ -465,7 +463,6 @@ private fun GoodExample3Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun BadExample4(
     snackbarLauncher: SnackbarLauncher?

@@ -1,5 +1,5 @@
 /*
-   Copyright 2025 CVS Health and/or one of its affiliates
+   Copyright 2025-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  */
 package com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.scrolling_columns
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
@@ -67,7 +66,6 @@ const val scrollingInteractiveColumnExample1HeadingTestTag = "scrollingInteracti
  *
  * @param onBackPressed handler function for "Navigate Up" button
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ScrollingInteractiveColumnsScreen(
     onBackPressed: () -> Unit
@@ -157,7 +155,6 @@ fun ScrollingInteractiveColumnsScreen(
             ) {
                 itemNames.forEachIndexed { index, itemName ->
                     ListItem(
-                        headlineContent = { Text(itemName) },
                         modifier = Modifier
                             .padding(vertical = 2.dp)
                             .border(
@@ -175,14 +172,11 @@ fun ScrollingInteractiveColumnsScreen(
                             },
                         // Technique: Enhances focus background fill.
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                    )
+                    ) {
+                        Text(itemName)
+                    }
                 }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            stringResource(R.string.scrolling_interactive_columns_last_item_label)
-                        )
-                    },
                     modifier = Modifier
                         .padding(vertical = 2.dp)
                         .border(
@@ -211,7 +205,11 @@ fun ScrollingInteractiveColumnsScreen(
                     },
                     // Technique: Enhances focus background fill.
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                )
+                ) {
+                    Text(
+                        stringResource(R.string.scrolling_interactive_columns_last_item_label)
+                    )
+                }
             }
         }
 

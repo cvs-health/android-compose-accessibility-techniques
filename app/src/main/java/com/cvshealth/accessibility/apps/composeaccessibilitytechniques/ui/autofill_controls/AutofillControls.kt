@@ -1,5 +1,5 @@
 /*
-   Copyright 2024-2025 CVS Health and/or one of its affiliates
+   Copyright 2024-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -22,12 +22,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.platform.testTag
@@ -111,10 +111,9 @@ private fun BadExample1() {
     )
 
     // Key issue: Uses a non-autofilled TextField for autofillable data (full name).
-    val (name, setName) = remember { mutableStateOf("") }
+    val nameTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = name,
-        onValueChange = setName,
+        state = nameTextState,
         modifier = Modifier
             .testTag(autofillControlsExample1TextField1TestTag)
             .padding(top = 8.dp)
@@ -133,9 +132,9 @@ private fun BadExample1() {
     // Key issues: Uses a non-autofilled TextField for autofillable data (email) and lacks proper
     // keyboard type. Note: Applying KeyboardType.Email will implicitly add email autofill type.
     val (email, setEmail) = remember { mutableStateOf("") }
+    val emailTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = email,
-        onValueChange = setEmail,
+        state = emailTextState,
         modifier = Modifier
             .testTag(autofillControlsExample1TextField2TestTag)
             .padding(top = 8.dp)
@@ -165,7 +164,6 @@ private fun BadExample1Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun GoodExample2() {
     // Good example 2: Autofilled name and email TextFields
@@ -175,10 +173,9 @@ private fun GoodExample2() {
     )
 
     // See AccessibleTextFields.kt for key techniques to implement autofill.
-    val (name, setName) = remember { mutableStateOf("") }
+    val nameTextState = rememberTextFieldState()
     AutofilledOutlinedTextField(
-        value = name,
-        onValueChange = setName,
+        state = nameTextState,
         // Key technique: Apply the appropriate autofill type(s) to a TextField.
         autofillContentType = ContentType.PersonFullName,
         modifier = Modifier
@@ -196,10 +193,9 @@ private fun GoodExample2() {
         )
     )
 
-    val (email, setEmail) = remember { mutableStateOf("") }
+    val emailTextState = rememberTextFieldState()
     AutofilledOutlinedTextField(
-        value = email,
-        onValueChange = setEmail,
+        state = emailTextState,
         // Key technique: Apply the appropriate autofill type(s) to a TextField.
         autofillContentType = ContentType.EmailAddress,
         modifier = Modifier

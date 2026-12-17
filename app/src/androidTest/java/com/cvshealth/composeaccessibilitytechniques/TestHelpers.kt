@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  */
 package com.cvshealth.composeaccessibilitytechniques
 
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -29,7 +28,6 @@ import androidx.compose.ui.unit.dp
 fun hasNoTestTag(): SemanticsMatcher =
     SemanticsMatcher.keyNotDefined(SemanticsProperties.TestTag)
 
-@OptIn(ExperimentalComposeUiApi::class)
 fun isHiddenFromAccessibility(): SemanticsMatcher =
     SemanticsMatcher.keyIsDefined(SemanticsProperties.HideFromAccessibility).or(
         // Covers the old way of doing things...

@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -21,17 +21,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusDirection
@@ -122,7 +120,6 @@ private fun PreviewWithScaffold() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun OkExample1() {
     // OK example 1: Keyboard action None adds a newline
@@ -130,10 +127,9 @@ private fun OkExample1() {
         text = stringResource(id = R.string.keyboard_actions_example_1_header),
         modifier = Modifier.testTag(keyboardActionsExample1HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AutofilledOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         autofillContentType = ContentType.PersonFullName,
         modifier = Modifier
             .testTag(keyboardActionsExample1TextFieldTestTag)
@@ -146,11 +142,11 @@ private fun OkExample1() {
             capitalization = KeyboardCapitalization.Words,
             keyboardType = KeyboardType.Text,
             // Key technique 1: Use ImeAction.None when a field should have no keyboard action.
-            // Instead there is a virtual keyboard button for the Enter/Return key, which adds a
+            // Instead, there is a virtual keyboard button for the Enter/Return key, which adds a
             // newline to the text.
             imeAction = ImeAction.None
         )
-        // Note: No keyboardActions property is required in this case.
+        // Note: No onKeyboardAction parameter is required in this case.
     )
 }
 
@@ -168,7 +164,6 @@ private fun OkExample1Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun GoodExample2() {
     // Good example 2: Keyboard action Next moves to next field
@@ -176,11 +171,10 @@ private fun GoodExample2() {
         text = stringResource(id = R.string.keyboard_actions_example_2_header),
         modifier = Modifier.testTag(keyboardActionsExample2HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     val focusManager = LocalFocusManager.current
     AutofilledOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         autofillContentType = ContentType.PostalAddress,
         modifier = Modifier
             .testTag(keyboardActionsExample2TextFieldTestTag)
@@ -194,18 +188,13 @@ private fun GoodExample2() {
             // Key technique 2: Use ImeAction.Next when a field should advance to the next field on Enter.
             imeAction = ImeAction.Next
         ),
-        keyboardActions = KeyboardActions(
-            onNext = {
-                // Note: This operation is generally performed entirely within the architectural
-                // View layer (as is done here) and does not involve any ViewModel, but your
-                // application may vary.
-                focusManager.moveFocus(FocusDirection.Down)
-            }
-        )
-    ) {
-        // Do the same thing as the imeAction when Enter is pressed.
-        focusManager.moveFocus(FocusDirection.Down)
-    }
+        onKeyboardAction = {
+            // Note: This operation is generally performed entirely within the architectural
+            // View layer (as is done here) and does not involve any ViewModel, but your
+            // application may vary.
+            focusManager.moveFocus(FocusDirection.Down)
+        }
+    )
 }
 
 @Preview(showBackground = true)
@@ -222,7 +211,6 @@ private fun GoodExample2Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun GoodExample3(
     snackbarLauncher: SnackbarLauncher?
@@ -233,13 +221,12 @@ private fun GoodExample3(
         modifier = Modifier.testTag(keyboardActionsExample3HeadingTestTag)
     )
 
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val doneMessage = stringResource(id = R.string.keyboard_actions_example_3_done_message)
 
     AutofilledOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         autofillContentType = ContentType.PostalCode,
         modifier = Modifier
             .testTag(keyboardActionsExample3TextFieldTestTag)
@@ -253,19 +240,12 @@ private fun GoodExample3(
             // Key technique 3: Use ImeAction.Done when a field should submit the form.
             imeAction = ImeAction.Done
         ),
-        keyboardActions = KeyboardActions(
-            onDone = {
-                keyboardController?.hide()
-                // Note: Typically, the ViewModel would be invoked here to submit the form data.
-                snackbarLauncher?.show(doneMessage)
-            }
-        )
-    ) {
-        // Do the same thing as the imeAction when Enter is pressed.
-        keyboardController?.hide()
-        // Note: Typically, the ViewModel would be invoked here to submit the form data.
-        snackbarLauncher?.show(doneMessage)
-    }
+        onKeyboardAction = {
+            keyboardController?.hide()
+            // Note: Typically, the ViewModel would be invoked here to submit the form data.
+            snackbarLauncher?.show(doneMessage)
+        }
+    )
 }
 
 @Preview(showBackground = true)
@@ -292,13 +272,12 @@ private fun GoodExample4(
         modifier = Modifier.testTag(keyboardActionsExample4HeadingTestTag)
     )
 
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val sendMessage = stringResource(id = R.string.keyboard_actions_example_4_send_message)
 
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardActionsExample4TextFieldTestTag)
             .padding(top = 8.dp)
@@ -311,19 +290,12 @@ private fun GoodExample4(
             // Key technique 4: Use ImeAction.Send when a field should send a message.
             imeAction = ImeAction.Send
         ),
-        keyboardActions = KeyboardActions(
-            onSend = {
-                keyboardController?.hide()
-                // Note: Typically, the ViewModel would be invoked here to send the field/form data.
-                snackbarLauncher?.show(sendMessage)
-            }
-        )
-    ) {
-        // Do the same thing as the imeAction when Enter is pressed.
-        keyboardController?.hide()
-        // Note: Typically, the ViewModel would be invoked here to send the field/form data.
-        snackbarLauncher?.show(sendMessage)
-    }
+        onKeyboardAction = {
+            keyboardController?.hide()
+            // Note: Typically, the ViewModel would be invoked here to send the field/form data.
+            snackbarLauncher?.show(sendMessage)
+        },
+    )
 }
 
 @Preview(showBackground = true)
@@ -350,13 +322,12 @@ private fun GoodExample5(
         modifier = Modifier.testTag(keyboardActionsExample5HeadingTestTag)
     )
 
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val searchMessage = stringResource(id = R.string.keyboard_actions_example_5_search_message)
 
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardActionsExample5TextFieldTestTag)
             .padding(top = 8.dp)
@@ -369,19 +340,12 @@ private fun GoodExample5(
             // Key technique 5: Use ImeAction.Search when a field should submit a search query.
             imeAction = ImeAction.Search
         ),
-        keyboardActions = KeyboardActions(
-            onSearch = {
-                keyboardController?.hide()
-                // Note: Typically, the ViewModel would be invoked here to submit the field/form data.
-                snackbarLauncher?.show(searchMessage)
-            }
-        )
-    ) {
-        // Do the same thing as the imeAction when Enter is pressed.
-        keyboardController?.hide()
-        // Note: Typically, the ViewModel would be invoked here to submit the field/form data.
-        snackbarLauncher?.show(searchMessage)
-    }
+        onKeyboardAction = {
+            keyboardController?.hide()
+            // Note: Typically, the ViewModel would be invoked here to submit the field/form data.
+            snackbarLauncher?.show(searchMessage)
+        }
+    )
 }
 
 @Preview(showBackground = true)
@@ -398,7 +362,6 @@ private fun GoodExample5Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun GoodExample6(
     snackbarLauncher: SnackbarLauncher?
@@ -411,13 +374,12 @@ private fun GoodExample6(
         modifier = Modifier.testTag(keyboardActionsExample6HeadingTestTag)
     )
 
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     val keyboardController = LocalSoftwareKeyboardController.current
-    val goMessage = stringResource(id = R.string.keyboard_actions_example_6_go_message, exampleText)
+    val goMessage = stringResource(id = R.string.keyboard_actions_example_6_go_message, exampleTextState.text)
 
     AutofilledOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         autofillContentType = ContentType.PhoneNumberNational,
         modifier = Modifier
             .testTag(keyboardActionsExample6TextFieldTestTag)
@@ -431,19 +393,12 @@ private fun GoodExample6(
             // Key technique 6: Use ImeAction.Go when a field should open a new view using its value.
             imeAction = ImeAction.Go
         ),
-        keyboardActions = KeyboardActions(
-            onGo = {
-                keyboardController?.hide()
-                // Note: Typically, the ViewModel would be invoked here to submit the field/form data.
-                snackbarLauncher?.show(goMessage)
-            }
-        )
-    ) {
-        // Do the same thing as the imeAction when Enter is pressed.
-        keyboardController?.hide()
-        // Note: Typically, the ViewModel would be invoked here to submit the field/form data.
-        snackbarLauncher?.show(goMessage)
-    }
+        onKeyboardAction = { _ ->
+            keyboardController?.hide()
+            // Note: Typically, the ViewModel would be invoked here to submit the field/form data.
+            snackbarLauncher?.show(goMessage)
+        }
+    )
 }
 
 @Preview(showBackground = true)

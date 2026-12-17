@@ -1,5 +1,5 @@
 /*
-   Copyright 2025 CVS Health and/or one of its affiliates
+   Copyright 2025-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  */
 package com.cvshealth.accessibility.apps.composeaccessibilitytechniques.ui.scrolling_columns
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -50,7 +49,6 @@ const val scrollingTextColumnExample1HeadingTestTag = "scrollingTextColumnExampl
  *
  * @param onBackPressed handler function for "Navigate Up" button
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ScrollingTextColumnsScreen(
     onBackPressed: () -> Unit

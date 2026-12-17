@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2024 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -33,8 +33,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -113,11 +114,16 @@ fun ModalBottomSheetLayoutsScreen(
 
             var openBottomSheet by rememberSaveable { mutableStateOf(false) }
             val (selectedSheetItem, setSelectedSheetItem) = rememberSaveable { mutableStateOf("") }
-            var skipPartiallyExpanded by remember { mutableStateOf(false) }
-            val scope = rememberCoroutineScope()
-            val sheetState = rememberModalBottomSheetState(
-                skipPartiallyExpanded = skipPartiallyExpanded
+            var allowPartiallyExpandedSheet by remember { mutableStateOf(true) }
+            val enabledSheetStates = if (allowPartiallyExpandedSheet)
+                setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded)
+            else
+                setOf(SheetValue.Hidden, SheetValue.Expanded)
+            val sheetState = rememberBottomSheetState(
+                initialValue = SheetValue.Hidden,
+                enabledValues = enabledSheetStates,
             )
+            val scope = rememberCoroutineScope()
             val focusRequester = remember { FocusRequester() }
             val itemNames = listOf(
                 stringResource(id = R.string.modalbottomsheet_layouts_item_1),
@@ -158,7 +164,7 @@ fun ModalBottomSheetLayoutsScreen(
 
             VisibleFocusBorderButton(
                 onClick = {
-                    skipPartiallyExpanded = false
+                    allowPartiallyExpandedSheet = true
                     openBottomSheet = true
                 },
                 modifier = Modifier
@@ -170,7 +176,7 @@ fun ModalBottomSheetLayoutsScreen(
 
             VisibleFocusBorderButton(
                 onClick = {
-                    skipPartiallyExpanded = true
+                    allowPartiallyExpandedSheet = false
                     openBottomSheet = true
                 },
                 modifier = Modifier
@@ -259,9 +265,6 @@ fun ModalBottomSheetLayoutsScreen(
                         ) {
                             items(itemNames) { itemName ->
                                 ListItem(
-                                    headlineContent = {
-                                        Text(itemName)
-                                    },
                                     modifier = Modifier
                                         .visibleFocusBorder()
                                         .clickable(role = Role.Button) {
@@ -275,7 +278,9 @@ fun ModalBottomSheetLayoutsScreen(
                                                 }
                                             }
                                         }
-                                )
+                                ) {
+                                    Text(itemName)
+                                }
                                 HorizontalDivider()
                             }
                         }

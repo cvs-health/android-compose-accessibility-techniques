@@ -1,8 +1,8 @@
 # Tab rows
-Use the Material Design [TabRow](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#TabRow(kotlin.Int,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,kotlin.Function1,kotlin.Function0,kotlin.Function0)) or [ScrollableTabRow](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#ScrollableTabRow(kotlin.Int,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.Dp,kotlin.Function1,kotlin.Function0,kotlin.Function0)) and [Tab](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#Tab(kotlin.Boolean,kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,kotlin.Function0,kotlin.Function0,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.foundation.interaction.MutableInteractionSource)) composables to create a fixed or scrolling set of tabs that announce their name, role, and value in accordance with the WCAG [Success Criterion 4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value) and correctly express their relationships according to WCAG [Success Criterion 1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Custom approaches are likely to be less accessible; make sure any tab control announces the role "Tab" and any tab row has list semantics.
+Use the Material Design [PrimaryTabRow](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#PrimaryTabRow(kotlin.Int,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,kotlin.Function1,kotlin.Function0,kotlin.Function0)), [SecondaryTabRow](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#SecondaryTabRow(kotlin.Int,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,kotlin.Function1,kotlin.Function0,kotlin.Function0)), [PrimaryScrollableTabRow](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#PrimaryScrollableTabRow(kotlin.Int,androidx.compose.ui.Modifier,androidx.compose.foundation.ScrollState,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.Dp,kotlin.Function1,kotlin.Function0,androidx.compose.ui.unit.Dp,kotlin.Function0)), or [SecondaryScrollableTabRow](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#SecondaryScrollableTabRow(kotlin.Int,androidx.compose.ui.Modifier,androidx.compose.foundation.ScrollState,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.Dp,kotlin.Function1,kotlin.Function0,androidx.compose.ui.unit.Dp,kotlin.Function0)) and [Tab](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#Tab(kotlin.Boolean,kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,kotlin.Function0,kotlin.Function0,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.foundation.interaction.MutableInteractionSource)) composables to create a fixed or scrolling set of tabs that announce their name, role, and value in accordance with the WCAG [Success Criterion 4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value) and correctly express their relationships according to WCAG [Success Criterion 1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Custom approaches are likely to be less accessible; make sure any tab control announces the role "Tab" and any tab row has list semantics.
 
 ## Fixed tab rows
-A `TabRow` composable creates a fixed row of tabs (represented by `Tab` composables) and is followed by its tab pane content composable(s). All tabs in a `TabRow` are displayed and must fit within the screen width.
+A `PrimaryTabRow` or `SecondaryTabRow` composable creates a fixed row of tabs (represented by `Tab` composables) and is followed by its tab pane content composable(s). All tabs in a fixed tab row composable are displayed and must fit within the screen width.
 
 For example:
 
@@ -11,7 +11,7 @@ var tabIndex by rememberSaveable { mutableStateOf(0) }
 val tabTitles = listOf("Tab 1", "Tab 2")
 val tabContents = listOf("Contents of tab 1.", "Contents of tab 2.")
 Column {
-    TabRow(selectedTabIndex = tabIndex) {
+    PrimaryTabRow(selectedTabIndex = tabIndex) {
         tabTitles.forEachIndexed { index, title ->
             Tab(
                 selected = tabIndex == index,
@@ -28,13 +28,13 @@ Column {
 }
 ```
 
-Note: Material Design components version 1.2 will deprecate `TabRow` in favor of `PrimaryTabRow` and `SecondaryTabRow`. These examples are less applicable once that version of the library is in stable release and should be replaced with the more modern controls.
+Note: Material Design components version 1.2 deprecated the original `TabRow` composable in favor of `PrimaryTabRow` and `SecondaryTabRow`. Legacy applications may still use the original `TabRow` and similar accessibility considerations apply to it.
 
 ## Scrollable tab rows
 
-The `ScrollableTabRow` composable creates a scrollable tab row: not all tabs on such a row are necessarily visible and the length of the tab labels is less constrained. `ScrollableTabRow` also works in conjunction with the `Tab` composable and is followed by its tab pane content composable(s). 
+A `PrimaryScrollableTabRow` or `SecondaryScrollableTabRow` composable creates a scrollable tab row: not all tabs on such a row are necessarily visible and the length of the tab labels is less constrained. Scrollable tab rows also work in conjunction with the `Tab` composable and are followed by their tab pane content composable(s). 
 
-At present `ScrollableTabRow` use presents a challenges to accessibility: Switch Access puts early focus on any visible `ScrollableTabRow`, because it is scrollable, even if it is lower on the page than other focusable widgets.
+At present, using `PrimaryScrollableTabRow` or `SecondaryScrollableTabRow` presents a challenges to accessibility: Switch Access puts early focus on any visible scrollable tab row, because it is scrollable, even if it is lower on the page than other focusable widgets.
 
 For example:
 
@@ -49,7 +49,7 @@ val tabTitles = listOf(
     "Longest Scrollable Tab 6"
 )
 Column {
-    ScrollableTabRow(selectedTabIndex = tabIndex) {
+    PrimaryScrollableTabRow(selectedTabIndex = tabIndex) {
         tabTitles.forEachIndexed { index, title ->
             Tab(
                 selected = tabIndex == index,
@@ -68,9 +68,9 @@ Column {
 
 ## Tab rows with Pagers as content
 
-The contents of tabs can be collected into a Pager, generally a `HorizontalPager`, that coordinates the displayed content page with the `TabRow` selected `Tab`. This is done by holding the tab selection state in the pager state, created with `rememberPagerState()`, retrieving the selected tab index from the `PagerState.currentPage` property, and setting a new page index by calling `PagerStatepagerState.animateScrollToPage()` in a coroutine context.
+The contents of tabs can be collected into a Pager, generally a `HorizontalPager`, that coordinates the displayed content page with the tab row selected `Tab`. This is done by holding the tab selection state in the pager state, created with `rememberPagerState()`, retrieving the selected tab index from the `PagerState.currentPage` property, and setting a new page index by calling `PagerStatepagerState.animateScrollToPage()` in a coroutine context.
 
-At present `HorizontalPager` use presents a challenge to accessibility: Switch Access puts early focus on any visible `HorizontalPager`, because it is scrollable, even if it is lower on the page than other focusable widgets.
+At present, `HorizontalPager` use presents a challenge to accessibility: Switch Access puts early focus on any visible `HorizontalPager`, because it is scrollable, even if it is lower on the page than other focusable widgets.
 
 Example:
 
@@ -80,7 +80,7 @@ val tabContents = listOf("Contents of tab 1.", "Contents of tab 2.")
 val pagerState = rememberPagerState { tabTitles.size }
 val scope = rememberCoroutineScope()
 Column {
-    TabRow(selectedTabIndex = pagerState.currentPage) {
+    PrimaryTabRow(selectedTabIndex = pagerState.currentPage) {
         tabTitles.forEachIndexed { index, title ->
             Tab(
                 selected = pagerState.currentPage == index,
@@ -128,7 +128,7 @@ StatefulFixedTabGroup(
 
 ----
 
-Copyright 2023-2025 CVS Health and/or one of its affiliates
+Copyright 2023-2026 CVS Health and/or one of its affiliates
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

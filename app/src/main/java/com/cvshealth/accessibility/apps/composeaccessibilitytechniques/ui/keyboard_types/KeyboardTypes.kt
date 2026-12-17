@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2025 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -22,19 +22,19 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.cvshealth.accessibility.apps.composeaccessibilitytechniques.R
@@ -141,10 +141,9 @@ private fun BadExample1() {
         text = stringResource(id = R.string.keyboard_types_example_1_header),
         modifier = Modifier.testTag(keyboardTypesExample1HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample1TextFieldTestTag)
             .padding(top = 8.dp)
@@ -181,10 +180,9 @@ private fun BadExample2() {
         text = stringResource(id = R.string.keyboard_types_example_2_header),
         modifier = Modifier.testTag(keyboardTypesExample2HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample2TextFieldTestTag)
             .padding(top = 8.dp)
@@ -213,7 +211,6 @@ private fun BadExample2Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun GoodExample3() {
     // Good example 3: Keyboard type for phone number (Phone)
@@ -221,10 +218,9 @@ private fun GoodExample3() {
         text = stringResource(id = R.string.keyboard_types_example_3_header),
         modifier = Modifier.testTag(keyboardTypesExample3HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AutofilledOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         autofillContentType = ContentType.PhoneNumberNational,
         modifier = Modifier
             .testTag(keyboardTypesExample3TextFieldTestTag)
@@ -261,10 +257,9 @@ private fun GoodExample4() {
         text = stringResource(id = R.string.keyboard_types_example_4_header),
         modifier = Modifier.testTag(keyboardTypesExample4HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample4TextFieldTestTag)
             .padding(top = 8.dp)
@@ -302,10 +297,9 @@ private fun GoodExample5() {
         text = stringResource(id = R.string.keyboard_types_example_5_header),
         modifier = Modifier.testTag(keyboardTypesExample5HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample5TextFieldTestTag)
             .padding(top = 8.dp)
@@ -343,10 +337,9 @@ private fun GoodExample6() {
         text = stringResource(id = R.string.keyboard_types_example_6_header),
         modifier = Modifier.testTag(keyboardTypesExample6HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample6TextFieldTestTag)
             .padding(top = 8.dp)
@@ -382,10 +375,9 @@ private fun GoodExample7() {
         text = stringResource(id = R.string.keyboard_types_example_7_header),
         modifier = Modifier.testTag(keyboardTypesExample7HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample7TextFieldTestTag)
             .padding(top = 8.dp)
@@ -414,7 +406,6 @@ private fun GoodExample7Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun GoodExample8() {
     // Good example 8: Keyboard options for word-capitalized text (e.g., names)
@@ -422,10 +413,9 @@ private fun GoodExample8() {
         text = stringResource(id = R.string.keyboard_types_example_8_header),
         modifier = Modifier.testTag(keyboardTypesExample8HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AutofilledOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         autofillContentType = ContentType.PersonFullName,
         modifier = Modifier
             .testTag(keyboardTypesExample8TextFieldTestTag)
@@ -465,10 +455,9 @@ private fun GoodExample9() {
         text = stringResource(id = R.string.keyboard_types_example_9_header),
         modifier = Modifier.testTag(keyboardTypesExample9HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample9TextFieldTestTag)
             .padding(top = 8.dp)
@@ -507,10 +496,9 @@ private fun GoodExample10() {
         text = stringResource(id = R.string.keyboard_types_example_10_header),
         modifier = Modifier.testTag(keyboardTypesExample10HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample10TextFieldTestTag)
             .padding(top = 8.dp)
@@ -542,7 +530,6 @@ private fun GoodExample10Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun GoodExample11() {
     // Good example 11: Keyboard type for email (Email)
@@ -550,10 +537,9 @@ private fun GoodExample11() {
         text = stringResource(id = R.string.keyboard_types_example_11_header),
         modifier = Modifier.testTag(keyboardTypesExample11HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AutofilledOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         autofillContentType = ContentType.EmailAddress,
         modifier = Modifier
             .testTag(keyboardTypesExample11TextFieldTestTag)
@@ -590,10 +576,9 @@ private fun GoodExample12() {
         text = stringResource(id = R.string.keyboard_types_example_12_header),
         modifier = Modifier.testTag(keyboardTypesExample12HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
+    val exampleTextState = rememberTextFieldState()
     AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample12TextFieldTestTag)
             .padding(top = 8.dp)
@@ -622,7 +607,6 @@ private fun GoodExample12Preview() {
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun GoodExample13() {
     // Good example 13: Keyboard options for text passwords (Password)
@@ -630,22 +614,25 @@ private fun GoodExample13() {
         text = stringResource(id = R.string.keyboard_types_example_13_header),
         modifier = Modifier.testTag(keyboardTypesExample13HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
-    AutofilledOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
-        autofillContentType = ContentType.NewPassword,
+    val exampleTextState = rememberTextFieldState()
+    // Key technique: Use SecureTextField composables for passwords.
+    OutlinedSecureTextField(
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample13TextFieldTestTag)
             .padding(top = 8.dp)
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            // Key technique: Apply the appropriate autofill contentType to a TextField.
+            .semantics {
+                contentType = ContentType.NewPassword
+            },
         label = {
             Text(text = stringResource(id = R.string.keyboard_types_example_13_label))
         },
-        // Key techniques: use KeyboardType.Password to enter text passwords, use
-        // visualTransformation = PasswordVisualTransformation() to do masking.
-        visualTransformation = PasswordVisualTransformation(),
+        // Key technique: Apply the appropriate keyboard options: No autocorrect and
+        // KeyboardType.Password.
         keyboardOptions = KeyboardOptions.Default.copy(
+            autoCorrectEnabled = false,
             keyboardType = KeyboardType.Password
         )
     )
@@ -672,20 +659,22 @@ private fun GoodExample14() {
         text = stringResource(id = R.string.keyboard_types_example_14_header),
         modifier = Modifier.testTag(keyboardTypesExample14HeadingTestTag)
     )
-    val (exampleText, setExampleText) = remember { mutableStateOf("") }
-    AccessibleOutlinedTextField(
-        value = exampleText,
-        onValueChange = setExampleText,
+    val exampleTextState = rememberTextFieldState()
+    // Key technique: Use SecureTextField composables for passwords.
+    OutlinedSecureTextField(
+        state = exampleTextState,
         modifier = Modifier
             .testTag(keyboardTypesExample14TextFieldTestTag)
             .padding(top = 8.dp)
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            // Key technique: Apply the appropriate autofill contentType to a TextField.
+            .semantics {
+                contentType = ContentType.Password
+            },
         label = {
             Text(text = stringResource(id = R.string.keyboard_types_example_14_label))
         },
-        // Key techniques: use KeyboardType.NumberPassword to enter numeric passwords, use
-        // visualTransformation = PasswordVisualTransformation() to do masking.
-        visualTransformation = PasswordVisualTransformation(),
+        // Key technique: Apply the appropriate keyboard options: KeyboardType.NumberPassword.
         keyboardOptions = KeyboardOptions.Default.copy(
             keyboardType = KeyboardType.NumberPassword
         )

@@ -1,5 +1,5 @@
 /*
-   Copyright 2023-2024 CVS Health and/or one of its affiliates
+   Copyright 2023-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -127,15 +127,14 @@ private fun GoodExample1() {
     Spacer(modifier = Modifier.height(8.dp))
     HorizontalDivider()
     ListItem(
-        headlineContent = {
-            Text(stringResource(id = R.string.listitem_layouts_example_1_label))
-        },
         modifier = Modifier
             .testTag(listItemLayoutsExample1ListItemTestTag),
         supportingContent = {
             Text(stringResource(id = R.string.listitem_layouts_example_1_subtitle))
         },
-    )
+    ) {
+        Text(stringResource(id = R.string.listitem_layouts_example_1_label))
+    }
     HorizontalDivider()
 }
 
@@ -168,9 +167,6 @@ private fun GoodExample2(
 
     val listItemMessage = stringResource(id = R.string.listitem_layouts_example_2_message)
     ListItem(
-        headlineContent = {
-            Text(stringResource(id = R.string.listitem_layouts_example_2_label))
-        },
         modifier = Modifier
             .testTag(listItemLayoutsExample2ListItemTestTag)
             .visibleFocusBorder()
@@ -182,7 +178,9 @@ private fun GoodExample2(
         supportingContent = {
             Text(stringResource(id = R.string.listitem_layouts_example_2_subtitle))
         }
-    )
+    ) {
+        Text(stringResource(id = R.string.listitem_layouts_example_2_label))
+    }
 
     HorizontalDivider()
 }
@@ -219,9 +217,6 @@ private fun GoodExample3() {
         }
     ) {
         ListItem(
-            headlineContent = {
-                Text(stringResource(id = R.string.listitem_layouts_example_3_label_1))
-            },
             modifier = Modifier
                 .testTag(listItemLayoutsExample3ListItem1TestTag)
                 .visibleFocusBorder()
@@ -236,12 +231,11 @@ private fun GoodExample3() {
             leadingContent = {
                 RadioButton(selected = exampleValue == 0, onClick = null)
             }
-        )
+        ) {
+            Text(stringResource(id = R.string.listitem_layouts_example_3_label_1))
+        }
 
         ListItem(
-            headlineContent = {
-                Text(stringResource(id = R.string.listitem_layouts_example_3_label_2))
-            },
             modifier = Modifier
                 .testTag(listItemLayoutsExample3ListItem2TestTag)
                 .visibleFocusBorder()
@@ -256,7 +250,9 @@ private fun GoodExample3() {
             leadingContent = {
                 RadioButton(selected = exampleValue == 1, onClick = null)
             }
-        )
+        ) {
+            Text(stringResource(id = R.string.listitem_layouts_example_3_label_2))
+        }
 
     }
 
@@ -290,9 +286,6 @@ private fun GoodExample4() {
     HorizontalDivider()
 
     ListItem(
-        headlineContent = {
-            Text(stringResource(id = R.string.listitem_layouts_example_4_label))
-        },
         modifier = Modifier
             .testTag(listItemLayoutsExample4ListItemTestTag)
             .visibleFocusBorder()
@@ -307,7 +300,9 @@ private fun GoodExample4() {
         trailingContent = {
             Switch(checked = exampleValue, onCheckedChange = null)
         }
-    )
+    ) {
+        Text(stringResource(id = R.string.listitem_layouts_example_4_label))
+    }
 
     HorizontalDivider()
 }

@@ -1,5 +1,5 @@
 /*
-   Copyright 2024-2025 CVS Health and/or one of its affiliates
+   Copyright 2024-2026 CVS Health and/or one of its affiliates
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -149,9 +149,6 @@ private fun ProblematicExample1(
 
     Spacer(Modifier.height(8.dp))
     ListItem(
-        headlineContent = {
-            Text(stringResource(id = R.string.dropdown_menus_example_1_listitem_heading))
-        },
         modifier = Modifier
             .testTag(dropdownMenusExample1RowTestTag)
             .border(1.dp, MaterialTheme.colorScheme.onBackground),
@@ -206,7 +203,9 @@ private fun ProblematicExample1(
                 }
             }
         }
-    )
+    ) {
+        Text(stringResource(id = R.string.dropdown_menus_example_1_listitem_heading))
+    }
 }
 
 @Preview(showBackground = true)
@@ -245,9 +244,6 @@ private fun GoodExample2(
 
     Spacer(Modifier.height(8.dp))
     ListItem(
-        headlineContent = {
-            Text(stringResource(id = R.string.dropdown_menus_example_2_listitem_heading))
-        },
         modifier = Modifier
             .testTag(dropdownMenusExample2RowTestTag)
             .border(1.dp, MaterialTheme.colorScheme.onBackground),
@@ -364,7 +360,9 @@ private fun GoodExample2(
                 }
             }
         }
-    )
+    ) {
+        Text(stringResource(id = R.string.dropdown_menus_example_2_listitem_heading))
+    }
 }
 
 @Preview(showBackground = true)

@@ -18,8 +18,10 @@ For example:
 ```kotlin
 var openBottomSheet by rememberSaveable { mutableStateOf(false) }
 val scope = rememberCoroutineScope()
-val sheetState = rememberModalBottomSheetState(
-    skipPartiallyExpanded = true // always expand this sheet fully when opened
+// Only allow the bottom sheet to be hidden or fully expanded; disallow SheetValue.PartiallyExpanded
+val sheetState = rememberBottomSheetState(
+  initialValue = SheetValue.Hidden,
+  enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
 )
 val focusRequester = remember { FocusRequester() } // to set keyboard focus
 
@@ -101,7 +103,7 @@ Notes:
 
 ----
 
-Copyright 2023-2024 CVS Health and/or one of its affiliates
+Copyright 2023-2026 CVS Health and/or one of its affiliates
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
